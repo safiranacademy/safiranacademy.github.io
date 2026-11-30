@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://safiranacademy.github.io/sitemap.xml
+Sitemap: https://safiraninst.ir/sitemap.xml
