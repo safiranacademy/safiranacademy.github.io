@@ -123,27 +123,21 @@ document.documentElement.classList.add('js');
   addEventListener('resize', () => draw(true));
 })();
 
-// «مسیر همراهی»: با اسکرول، قدم‌ها یکی‌یکی عوض می‌شوند (فقط روی صفحه‌ی بزرگ، مثل قالب)
+// «مسیر همراهی»: چهار قدم به شکل چهار کارت جدا، همه با هم دیده می‌شوند (امیرحسین 2026-11-30)
 (() => {
-  const sec = document.getElementById('hunch-to-hit');
-  if (!sec) return;
-  const items = [...sec.querySelectorAll('ol>li')];
-  const names = items.map(li => (li.querySelector('h3') || {}).textContent || '');
-  const line = document.createElement('div'); line.className = 'hunch-line';
-  line.innerHTML = '<i></i>' + names.map(n => `<b>${n}</b>`).join('');
-  sec.querySelector('ol').after(line);
-  const dots = [...line.querySelectorAll('b')], fill = line.querySelector('i');
-  const big = matchMedia('(min-width:1024px) and (min-height:640px)');
-  const set = () => {
-    if (!big.matches) { items.forEach(li => li.classList.add('on')); return; }
-    const r = sec.getBoundingClientRect();
-    const p = Math.min(.999, Math.max(0, -r.top / (r.height - innerHeight)));
-    const k = Math.floor(p * items.length);
-    items.forEach((li, i) => li.classList.toggle('on', i === k));
-    dots.forEach((d, i) => d.classList.toggle('on', i <= k));
-    fill.style.width = `calc(${(k / (items.length - 1)) * 100}% - 12px)`;
+  const go = { 'ثبت‌نام': ['signup.html', 'رفتن به فرم ثبت‌نام'], 'هماهنگی': ['contact.html', 'راه‌های تماس با ما'],
+    'جلسه': ['meeting.html', 'درخواست جلسه با دکتر فروغی'], 'ادامه و همراهی': ['contact.html', 'اینستاگرام، یوتیوب و تماس'] };
+  const wire = () => {
+    document.querySelectorAll('#hunch-to-hit ol>li').forEach(li => {
+      if (li.querySelector('.hunch-go')) return;
+      const t = (li.querySelector('h3') || {}).textContent?.trim();
+      const g = go[t]; if (!g) return;
+      const a = document.createElement('a'); a.className = 'hunch-go'; a.href = g[0]; a.setAttribute('aria-label', g[1]);
+      const more = document.createElement('span'); more.className = 'hunch-more'; more.textContent = g[1] + ' ←';
+      li.querySelector('h3').parentElement.appendChild(more); li.appendChild(a);
+    });
   };
-  addEventListener('scroll', set, { passive: true }); addEventListener('resize', set); set();
+  wire(); addEventListener('load', wire); setTimeout(wire, 1500);
 })();
 
 // چیدمان دقیقاً مثل قالب مرجع (چپ‌به‌راست) می‌ماند؛ فقط نوشته‌های فارسی راست‌به‌چپ می‌شوند
@@ -329,10 +323,79 @@ document.documentElement.classList.add('js');
     const card = e.target.closest && e.target.closest('#content [data-ig]');
     if (!card) return;
     e.preventDefault();
-    window.open(IG, '_blank', 'noopener');
+    window.open(card.dataset.url || IG, '_blank', 'noopener');
   });
   let queued = false;
   const later = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; add(); }); } };
   const start = () => { add(); new MutationObserver(later).observe(document.body, { childList: true, subtree: true }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+// دیوار تلاوت‌ها با تازه‌ترین ویدیوها پر می‌شود (قانون امیرحسین 2026-12-01: «نه پربازدید، فقط جدید»)
+// کار هفتگی سرور هر جمعه wall.json را می‌سازد؛ عکس‌هایی که امیرحسین خودش می‌دهد در MANUAL می‌آیند و جلوتر از همه می‌نشینند
+(() => {
+  const MANUAL = [
+    // { platform: 'instagram', title: '…', url: 'https://www.instagram.com/reel/…/', img: 'img/wall/new/01.webp', viewsText: '' },
+  ];
+  const BASE = location.hostname.endsWith('safiraninst.ir') ? '' : 'https://safiraninst.ir';
+  const ICON = {
+    instagram: '<rect x="3" y="3" width="18" height="18" rx="5.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none"></circle>',
+    youtube: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect><polygon points="10 9 15 12 10 15" fill="currentColor" stroke="none"></polygon>',
+  };
+  const NAME = { instagram: 'اینستاگرام', youtube: 'یوتیوب' };
+  let items = MANUAL;
+  // هر ستون ۵ کارت دارد (و برای چرخش، تکرار همان ۵ تا)؛ تازه‌ترین‌ها سر هر سه ستون می‌نشینند
+  const fill = () => {
+    const cards = [...document.querySelectorAll('#content [class*="aspect-[9/16]"]')];
+    const keys = [];
+    cards.forEach(c => {
+      if (!c.dataset.key) c.dataset.key = (c.querySelector('p') || c).textContent.trim();
+      if (!keys.includes(c.dataset.key)) keys.push(c.dataset.key);
+    });
+    const per = Math.ceil(keys.length / 3) || 1;
+    cards.forEach(c => {
+      const slot = keys.indexOf(c.dataset.key);
+      const k = (slot % per) * 3 + Math.floor(slot / per);
+      const it = items[k];
+      const badge = c.querySelector(':scope > span.absolute.left-3');
+      if (!it) {
+        // کارت بدون ویدیوی تازه: عدد ساختگی قالب و آیکون‌های تیک‌تاک و پینترست برداشته می‌شوند
+        if (badge && !badge.dataset.done) { badge.dataset.done = '1'; badge.querySelector('svg').innerHTML = ICON.instagram; badge.querySelector('span').textContent = NAME.instagram; }
+        return;
+      }
+      if (c.dataset.url === it.url) return;
+      const im = c.querySelector('img.sf-wall');
+      if (!im) return;
+      im.src = /^https?:|^img\//.test(it.img) ? it.img : BASE + it.img;
+      const p = c.querySelector('p'); if (p) p.textContent = it.title;
+      if (badge) { badge.dataset.done = '1'; badge.querySelector('svg').innerHTML = ICON[it.platform] || ICON.instagram; badge.querySelector('span').textContent = NAME[it.platform] || ''; }
+      c.dataset.url = it.url;
+      c.setAttribute('aria-label', it.title);
+    });
+  };
+  let queued = false;
+  const later = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; fill(); }); } };
+  const start = () => { fill(); new MutationObserver(later).observe(document.body, { childList: true, subtree: true }); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  fetch(BASE + '/wall-data/wall.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
+    if (!d || !Array.isArray(d.items)) return;
+    const seen = new Set(MANUAL.map(x => x.url));
+    items = [...MANUAL, ...d.items.filter(x => x.url && x.img && !seen.has(x.url))];
+    document.querySelectorAll('#content [data-url]').forEach(c => delete c.dataset.url);
+    fill();
+  }).catch(() => {});
+})();
+
+/* مهر و نشانی مؤسسه از بخش حذف‌شده‌ی «باور ما» بیاید زیر تیتر صفحه‌ی اول، بالای نوار مشکی */
+(() => {
+  let tries = 0;
+  const move = () => {
+    const row = document.querySelector('#manifesto > div > div.mt-12');
+    const note = [...document.querySelectorAll('#hero p')].find(p => /در مشهد/.test(p.textContent));
+    if (!row || !note) return ++tries < 40 && setTimeout(move, 250);
+    row.classList.add('hero-seal');
+    note.closest('[data-reveal]').insertAdjacentElement('afterend', row);
+    const m = document.getElementById('manifesto'); if (m) m.style.display = 'none';
+  };
+  window.addEventListener('load', () => setTimeout(move, 300));
 })();

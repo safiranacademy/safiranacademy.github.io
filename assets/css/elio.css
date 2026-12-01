@@ -1,4 +1,5 @@
 /* ظاهر تیره و نارنجی سایت (الهام از قالب Elio)؛ بعد از solar.css بار می‌شود */
+@font-face{font-family:Noora;src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Display;src:url(../../fonts/Frutiger-Black-Cond.woff2) format("woff2");font-weight:900;font-display:swap}
 @font-face{font-family:Accent;src:url(../../fonts/Hilda.woff2) format("woff2");font-weight:400;font-display:swap}
 
@@ -7,7 +8,7 @@
   --accent:#c8673f;--accent-2:#a9532f;--rule:rgba(236,233,226,.13);
   --primary:var(--accent);--secondary:var(--accent);--dark:var(--ink);--black:#080808;
   --heading:var(--cream);--text:#b9b5ad;--bg:var(--ink);--bg-alt:var(--ink-2);--line:var(--rule);--light:var(--cream);
-  --font-display:Display,YekanBakh,sans-serif;--font-accent:Accent,YekanBakh,serif;
+  --font-display:Display,Noora,YekanBakh,sans-serif;--font-accent:Accent,YekanBakh,serif;
   --pad:clamp(16px,2.6vw,40px);--head-h:64px;
 }
 html{background:var(--ink)}

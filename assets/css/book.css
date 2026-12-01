@@ -1,9 +1,10 @@
 /* صفحه‌ی اول سفیران: فونت فارسی برای قالب Updraft + سر صفحه‌ی ویدیو و ورود به کتاب */
+@font-face{font-family:Noora;src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:YekanBakh;src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Display;src:url(../../fonts/Frutiger-Black-Cond.woff2) format("woff2");font-weight:700 900;font-display:swap}
 @font-face{font-family:Accent;src:url(../../fonts/Hilda.woff2) format("woff2");font-weight:400;font-display:swap}
-:root{--font-app-heading:Display,YekanBakh,sans-serif;--font-app-sans:YekanBakh,Tahoma,sans-serif;--font-app-serif:Accent,YekanBakh,serif;--font-app-mono:YekanBakh,Tahoma,sans-serif;
-  --font-accent:Accent,YekanBakh,serif;--font-display:Display,YekanBakh,sans-serif;--font-ui:YekanBakh,Tahoma,sans-serif;--pad:clamp(16px,2.6vw,40px);--head-h:76px;--ink:#1e1e1e}
+:root{--font-app-heading:Display,Noora,YekanBakh,sans-serif;--font-app-sans:YekanBakh,Tahoma,sans-serif;--font-app-serif:Accent,YekanBakh,serif;--font-app-mono:YekanBakh,Tahoma,sans-serif;
+  --font-accent:Accent,YekanBakh,serif;--font-display:Display,Noora,YekanBakh,sans-serif;--font-ui:YekanBakh,Tahoma,sans-serif;--pad:clamp(16px,2.6vw,40px);--head-h:76px;--ink:#1e1e1e}
 html{background:#0d0c0b}
 body.book-site{background:var(--cream,#f2efe9)}
 /* فارسی: فاصله‌ی منفی حروف و حروف بزرگ اتصال را می‌شکند */
@@ -88,23 +89,11 @@ header.fixed{z-index:9000!important}
 /* کلمه‌ی دوم تیترها با فونت Hilda: فونت فارسی ایتالیک ندارد، کمی کوچک‌تر تا هم‌وزن شود */
 body.book-site .italic{font-style:normal}
 body.book-site [dir=rtl] .font-serif.italic,body.book-site [dir=rtl] .blur-word.font-serif{font-size:.82em;line-height:1}
-/* «مسیر همراهی»: مثل قالب، هر بار یک قدم؛ متن یک طرف، تصویر طرف دیگر، خط زمان پایین */
-@media (min-width:1024px) and (min-height:640px){
-  #hunch-to-hit ol{position:relative;display:block;height:min(52vh,440px);margin-top:2.2rem}
-  #hunch-to-hit ol>li{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:4rem;border:0;background:none;border-radius:0;opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .8s cubic-bezier(.16,1,.3,1);pointer-events:none}
-  #hunch-to-hit ol>li.on{opacity:1;transform:none;pointer-events:auto}
-  #hunch-to-hit ol>li>div:first-child{order:2;height:100%;border-radius:1.75rem;overflow:hidden;box-shadow:0 30px 60px -30px rgb(30 30 30/.35);border:1px solid rgb(30 30 30/.1);background:var(--paper)}
-  #hunch-to-hit ol>li>div:first-child>div{height:100%}
-  #hunch-to-hit ol>li>div:last-child{order:1;border:0;padding:0;align-self:center}
-  #hunch-to-hit ol>li>div:last-child h3{font-size:3.4rem;margin-top:.4rem}
-  .hunch-line{position:relative;display:flex;justify-content:space-between;margin:2.4rem auto 0;max-width:900px}
-  .hunch-line::before,.hunch-line i{content:"";position:absolute;top:6px;right:6px;left:6px;height:2px;background:rgb(30 30 30/.15)}
-  .hunch-line i{left:auto;background:var(--ember,#ff5c00);transition:width .5s ease}
-  .hunch-line b{position:relative;z-index:1;display:grid;justify-items:center;gap:.4rem;font-weight:400;font-size:11px;color:var(--stone,#5f5b54)}
-  .hunch-line b::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--cream,#f2efe9);border:1.5px solid rgb(30 30 30/.3);transition:background .3s,border-color .3s}
-  .hunch-line b.on::before{background:var(--ember,#ff5c00);border-color:var(--ember,#ff5c00)}
-  .hunch-line b.on{color:var(--ink,#1e1e1e);font-weight:700}
-}
+/* «مسیر همراهی»: چهار کارت جدا (2026-11-30) */
+#hunch-to-hit ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:1280px){#hunch-to-hit ol{grid-template-columns:repeat(4,minmax(0,1fr))}#hunch-to-hit ol>li>div:first-child{height:300px}}
+@media (max-width:767px){#hunch-to-hit ol{grid-template-columns:1fr}}
+
 .hunch-line{display:none}
 @media (min-width:1024px) and (min-height:640px){.hunch-line{display:flex}}
 .flight{direction:rtl}.sf-preload{direction:rtl}
@@ -120,3 +109,147 @@ body.book-site [dir=rtl] .font-serif.italic,body.book-site [dir=rtl] .blur-word.
 /* فاصله‌ی خالی بین «باور ما» و «خدمات سفیران» کم شد (2026-11-24) */
 #manifesto{padding-bottom:2rem!important}
 #forecast-board{padding-top:2.5rem!important}
+
+/* تیترها نورا بلک، متن یکان‌بخ نازک (انتخاب امیرحسین 2026-11-30) */
+body.book-site{font-weight:300}
+
+/* فارسیِ فونت‌های لاتین قالب: متن → یکان‌بخ، تیتر → نورا بلک (انتخاب امیرحسین 2026-11-30) */
+@font-face{font-family:"Inter";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:100;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Inter";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:200;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Inter";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:300;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Inter";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Inter";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Inter";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Inter";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Inter";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Inter";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"DM Mono";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:100;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"DM Mono";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:200;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"DM Mono";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:300;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"DM Mono";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"DM Mono";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"DM Mono";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"DM Mono";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"DM Mono";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"DM Mono";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Caveat";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:100;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Caveat";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:200;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Caveat";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:300;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Caveat";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Caveat";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Caveat";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Caveat";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Caveat";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Caveat";src:url(../../fonts/YekanBakhFaNum-VF.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Magra";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:100;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Magra";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:200;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Magra";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:300;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Magra";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Magra";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Magra";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Magra";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Magra";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Magra";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Instrument Serif";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:100;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Instrument Serif";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:200;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Instrument Serif";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:300;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Instrument Serif";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Instrument Serif";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Instrument Serif";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Instrument Serif";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Instrument Serif";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Instrument Serif";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Oswald";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:100;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Oswald";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:200;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Oswald";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:300;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Oswald";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Oswald";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Oswald";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Oswald";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Oswald";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Oswald";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Pirata One";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:100;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Pirata One";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:200;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Pirata One";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:300;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Pirata One";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Pirata One";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Pirata One";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Pirata One";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Pirata One";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Pirata One";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Playfair Display";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:100;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Playfair Display";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:200;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Playfair Display";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:300;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Playfair Display";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Playfair Display";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Playfair Display";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Playfair Display";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Playfair Display";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Playfair Display";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Bebas Neue";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:100;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Bebas Neue";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:200;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Bebas Neue";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:300;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Bebas Neue";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Bebas Neue";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Bebas Neue";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Bebas Neue";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Bebas Neue";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Bebas Neue";src:url(../../fonts/Noora-FaNum-Black.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+
+
+
+
+
+
+
+
+
+/* فاصله‌ی منفی قالب حروف فارسی را جدا و فشرده می‌کرد؛ مثل نمونه‌ی ۸ صفر می‌شود */
+body.book-site *{letter-spacing:0!important;font-variant-ligatures:normal}
+/* صفحه‌ی اول: شعار با همان فونت قبلی (هیلدا)، کوچک‌تر و مرتب در فضای خالی روبه‌روی صورت (امیرحسین 2026-11-30) */
+@media (min-width:901px){
+.flight{--fs:clamp(1.8rem,3.3vw,3.8rem);--top:calc(var(--head-h) + 7vh)}
+.flight__t{font-size:var(--fs);line-height:1.2}
+.flight__t--a,.flight__t--b{right:auto;bottom:auto;left:var(--pad);width:min(35vw,600px);text-align:right}
+.flight__t--a{top:var(--top)}
+.flight__t--b{top:calc(var(--top) + var(--fs)*2.4 + 1.4rem)}
+.flight__t .ln--in,.flight__t--b .ln--in{padding:0}
+}
+/* بخش «باور ما» (بیانیه‌ی بزرگ) به خواست امیرحسین حذف شد؛ مهر و نشانی مؤسسه می‌ماند (2026-11-30) */
+#manifesto > div > .flex.items-center.justify-between,#manifesto > div > p{display:none!important}
+#manifesto > div > div.mt-12{margin-top:0;border-top:0;padding-top:0}
+#manifesto{padding-top:clamp(32px,5vw,64px)!important;padding-bottom:clamp(32px,5vw,64px)!important}
+/* تیتر «قرآن را در زندگی جاری کنید» در یک خط (امیرحسین 2026-11-30) */
+#hero-title > span.block{display:inline}
+#hero-title > span.block + span.block::before{content:" "}
+@media (min-width:768px){#hero-title{white-space:nowrap;font-size:clamp(2.4rem,4.4vw,4.6rem)}}
+/* مهر و نشانی زیر شعار بالای نوار مشکی (با book.js جابه‌جا می‌شود) */
+.hero-seal{margin-top:1.5rem!important;border:0!important;padding:0!important}
+/* متن صفحه‌ی اول (بعد از شعار) وسط‌چین؛ تا یک سمت خالی نماند (امیرحسین 2026-11-30) */
+#hero > div > .relative.z-10{justify-content:center!important}
+#hero > div > .relative.z-10 > div{display:flex;flex-direction:column;align-items:center;text-align:center;width:min(100%,900px)}
+#hero > div > .relative.z-10 > div > *{max-width:100%}
+#hero > div > .relative.z-10 .max-w-\[37rem\]{margin-inline:auto}
+#hero-title{text-align:center}
+#hero .hero-seal{justify-content:center}
+/* بخش «از ثبت‌نام تا آرامش» اول حذف شد، بعد امیرحسین (2026-11-30، 22:46) خواست کارت‌هایش بمانند و لینک شوند */
+/* بخش «هر شبکه حال‌وهوای خودش را دارد» (شبکه‌های سفیران) به خواست امیرحسین حذف شد (2026-11-30) */
+#platform-playground{display:none!important}
+/* بخش «همان آدم. نگاهی تازه.» (قبل و بعد) به خواست امیرحسین حذف شد (2026-11-30) */
+#before-after{display:none!important}
+/* «سفیران در عدد»: کادر مشکی می‌ماند، همه‌ی نوشته‌های داخلش حذف شد (امیرحسین 2026-11-30) */
+#scoreboard > div > *{display:none!important}
+#scoreboard > div{min-height:clamp(180px,26vw,360px)}
+/* بخش «اشتباهات رایج» (#mistakes) به خواست امیرحسین حذف شد (2026-11-30) */
+#mistakes{display:none!important}
+
+/* تیترهای تکه‌تکه: سر حروف بلند فارسی (مثل «آ») بریده نشود (2026-11-30) */
+.split-mask{padding-top:.22em;margin-top:-.22em;padding-bottom:.14em;margin-bottom:-.14em}
+/* کارت‌های «از ثبت‌نام تا آرامش» به صفحه‌ی خودشان می‌روند */
+#hunch-to-hit ol>li{position:relative;transition:transform .35s ease,box-shadow .35s ease}
+#hunch-to-hit ol>li:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgb(30 30 30/.45)}
+#hunch-to-hit .hunch-go{position:absolute;inset:0;z-index:2;border-radius:inherit}
+#hunch-to-hit .hunch-go:focus-visible{outline:3px solid var(--ember,#ff5c00);outline-offset:-3px}
+#hunch-to-hit .hunch-more{display:inline-flex;align-items:center;gap:.35rem;margin-top:.9rem;font-size:14px;font-weight:700;color:var(--ember,#ff5c00)}
+/* نقشه‌ی «همراهان ما»: پنجره‌ی نظرِ نقطه‌های بالای نقشه (مثل لندن) روی تیتر نیفتد (2026-11-30) */
+@media (min-width:768px){#wind-map .aspect-\[360\/136\]{margin-top:7.5rem}}
