@@ -56,18 +56,47 @@ document.documentElement.classList.add('js');
   const frames = new Array(n);
   const src = i => `${base}${String(i + 1).padStart(3, '0')}.webp`;
 
-  // اول قاب اول، بعد بقیه به ترتیب
-  const load = i => new Promise(res => { const im = new Image(); im.decoding = 'async'; im.onload = () => { frames[i] = im; res(); }; im.onerror = res; im.src = src(i); });
+  // نسخه‌ی سبک همه‌ی قاب‌ها را اسکریپت ابتدای صفحه با هم دانلود می‌کند؛ تا کامل نشده صفحه‌ی خوش‌آمد با نوار پیشرفت می‌ماند،
+  // تا حرکت از بار اول بی‌پرش باشد. بعد قاب‌های باکیفیت، اول نزدیک‌ترین‌ها به جای فعلی، شش‌تا شش‌تا جایگزین می‌شوند.
+  const low = window.__flightLow || { im: new Array(n), ok: n, n };
+  let mx = 0, my = 0, cx = 0, cy = 0, last = -1, lastW = 0, lastH = 0, VW = 0, VH = 0, want = 0;
+  const loadSharp = () => {
+    const left = new Set(frames.keys());
+    let busy = 0;
+    const next = () => {
+      while (busy < 6 && left.size) {
+        let i = -1, best = 1e9;
+        for (const j of left) { const d = Math.abs(j - want); if (d < best) { best = d; i = j; } }
+        left.delete(i); busy++;
+        const im = new Image(); im.decoding = 'async';
+        const end = ok => { if (ok) { frames[i] = im; if (i === last) last = -1; } busy--; next(); };
+        im.onload = () => (im.decode ? im.decode() : Promise.resolve()).then(() => end(true), () => end(true));
+        im.onerror = () => end(false);
+        im.src = src(i);
+      }
+    };
+    next();
+  };
+  const bar = pre && document.createElement('i');
+  if (bar) {
+    bar.style.cssText = 'position:absolute;left:50%;bottom:22vh;width:min(180px,40vw);height:2px;margin-left:min(-90px,-20vw);background:rgba(215,194,158,.18);overflow:hidden';
+    bar.innerHTML = '<b style="display:block;height:100%;width:0;background:#d7c29e;transition:width .25s"></b>';
+    pre.appendChild(bar);
+  }
   const t0 = performance.now();
-  load(0).then(() => {
+  let started = false;
+  const start = () => {
+    if (started) return; started = true;
     fl.classList.add('is-live'); draw(true);
-    setTimeout(done, Math.max(0, 1500 - (performance.now() - t0)));
-    (async () => { for (let i = 1; i < n; i += 4) await load(i); for (let i = 1; i < n; i++) if (!frames[i]) await load(i); })();
-  });
-  setTimeout(done, 4000);
-
-  const nearest = i => { for (let d = 0; d < n; d++) { if (frames[i - d]) return frames[i - d]; if (frames[i + d]) return frames[i + d]; } return null; };
-  let mx = 0, my = 0, cx = 0, cy = 0, last = -1, lastW = 0, lastH = 0, VW = 0, VH = 0;
+    setTimeout(done, Math.max(0, 900 - (performance.now() - t0)));
+    loadSharp();
+  };
+  low.cb = () => {
+    if (bar) bar.firstChild.style.width = `${Math.round(100 * low.ok / low.n)}%`;
+    if (low.ok >= low.n) start();
+  };
+  const pick = i => frames[i] || low.im[i];
+  const nearest = i => { for (let d = 0; d < n; d++) { if (pick(i - d)) return pick(i - d); if (pick(i + d)) return pick(i + d); } return null; };
   if (fine && !calm) addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
 
   function draw(force) {
@@ -103,8 +132,9 @@ document.documentElement.classList.add('js');
     const d = Math.min(devicePixelRatio || 1, 2);
     const W = Math.round(w * d), H = Math.round(h * d);
     if (W !== lastW || H !== lastH) { cv.width = W; cv.height = H; lastW = W; lastH = H; force = true; }
+    want = idx;
     if (idx !== last || force) {
-      const im = frames[idx] || nearest(idx);
+      const im = pick(idx) || nearest(idx);
       if (im) {
         const ir = im.naturalWidth / im.naturalHeight, cr = W / H;
         let dw = W, dh = H;
@@ -112,7 +142,7 @@ document.documentElement.classList.add('js');
         ctx.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh);
         const dim = .5 * clamp((p - .76) / .16);
         if (dim > 0) { ctx.fillStyle = `rgba(10,10,10,${dim})`; ctx.fillRect(0, 0, W, H); }
-        if (frames[idx]) last = idx;
+        last = pick(idx) ? idx : -1;
       }
     }
   }
@@ -121,6 +151,9 @@ document.documentElement.classList.add('js');
   const loop = () => { if (vis) draw(false);  requestAnimationFrame(loop); };
   loop();
   addEventListener('resize', () => draw(true));
+  low.cb();
+  // اینترنت خیلی کند: بیشتر از این منتظر نمی‌مانیم
+  setTimeout(start, 9000);
 })();
 
 // «مسیر همراهی»: چهار قدم به شکل چهار کارت جدا، همه با هم دیده می‌شوند (امیرحسین 2026-11-30)
