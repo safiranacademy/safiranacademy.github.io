@@ -397,5 +397,5 @@ document.documentElement.classList.add('js');
     note.closest('[data-reveal]').insertAdjacentElement('afterend', row);
     const m = document.getElementById('manifesto'); if (m) m.style.display = 'none';
   };
-  window.addEventListener('load', () => setTimeout(move, 300));
+  if (document.readyState === 'complete') setTimeout(move, 300); else window.addEventListener('load', () => setTimeout(move, 300));
 })();

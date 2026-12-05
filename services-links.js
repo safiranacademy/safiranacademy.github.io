@@ -34,5 +34,5 @@
   let q;
   new MutationObserver(() => { clearTimeout(q); q = setTimeout(social, 200); })
     .observe(document.documentElement, { childList: true, subtree: true });
-  addEventListener('load', social);
+  if (document.readyState === 'complete') social(); else addEventListener('load', social);
 })();

@@ -198,5 +198,5 @@
   // صفحه با React ساخته می‌شود؛ بعد از بار شدن کامل و آماده بودن بخش قدیمی جایش را می‌گیریم
   let tries = 0;
   const go = () => { if (document.getElementById('wind-map') || ++tries > 40) init(); else setTimeout(go, 250); };
-  window.addEventListener('load', () => setTimeout(go, 300));
+  if (document.readyState === 'complete') setTimeout(go, 300); else window.addEventListener('load', () => setTimeout(go, 300));
 })();

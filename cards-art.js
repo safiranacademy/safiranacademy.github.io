@@ -246,6 +246,6 @@
     queued = true;
     requestAnimationFrame(() => { queued = false; mount(); });
   }).observe(document.documentElement, { childList: true, subtree: true });
-  window.addEventListener('load', mount);
+  if (document.readyState === 'complete') mount(); else window.addEventListener('load', mount);
   mount();
 })();

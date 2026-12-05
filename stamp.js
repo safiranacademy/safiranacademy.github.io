@@ -216,6 +216,6 @@
   let q;
   new MutationObserver(() => { clearTimeout(q); q = setTimeout(put, 150); })
     .observe(document.documentElement, { childList: true, subtree: true });
-  addEventListener('load', put);
+  if (document.readyState === 'complete') put(); else addEventListener('load', put);
   put();
 })();
