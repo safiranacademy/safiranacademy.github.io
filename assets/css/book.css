@@ -105,6 +105,12 @@ body.book-site [dir=rtl] .font-serif.italic,body.book-site [dir=rtl] .blur-word.
 .flight__paper{overflow:hidden}
 .flight__dr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;opacity:.16;pointer-events:none;user-select:none}
 @media (max-width:900px){.flight__dr{opacity:.13}}
+/* hero photos crossfade, each 4 s */
+.flight__dr{--dr-o:.16;animation:drSwap 8s ease-in-out infinite}
+.flight__dr--2{opacity:0;animation-delay:-4s}
+@media (max-width:900px){.flight__dr{--dr-o:.13}}
+@keyframes drSwap{0%,42%{opacity:var(--dr-o)}50%,92%{opacity:0}100%{opacity:var(--dr-o)}}
+@media (prefers-reduced-motion:reduce){.flight__dr{animation-duration:16s}}
 .flight__page{position:relative;z-index:1}
 /* فاصله‌ی خالی بین «باور ما» و «خدمات سفیران» کم شد (2026-11-24) */
 #manifesto{padding-bottom:2rem!important}
