@@ -260,3 +260,7 @@ body.book-site *{letter-spacing:0!important;font-variant-ligatures:normal}
 #hunch-to-hit .hunch-more{display:inline-flex;align-items:center;gap:.35rem;margin-top:.9rem;font-size:14px;font-weight:700;color:var(--ember,#ff5c00)}
 /* نقشه‌ی «همراهان ما»: پنجره‌ی نظرِ نقطه‌های بالای نقشه (مثل لندن) روی تیتر نیفتد (2026-11-30) */
 @media (min-width:768px){#wind-map .aspect-\[360\/136\]{margin-top:7.5rem}}
+
+/* homepage footer right-to-left (2026-12-05) */
+#site-footer{direction:rtl;text-align:right}
+#site-footer a[href^="tel:"]{align-self:flex-start!important}
