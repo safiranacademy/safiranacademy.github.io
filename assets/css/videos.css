@@ -1,0 +1,33 @@
+/* صفحه‌ی ویدیوها: دو ردیف جدا مثل یوتیوب (شورت‌ها و ویدیوهای بلند)، هر کدام با اسکرول افقی خودش */
+.yt-page{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 40px;direction:rtl}
+.yt-intro{color:#5f564b;font-size:clamp(1rem,1.4vw,1.15rem);line-height:1.9;margin:-.5rem 0 2.2rem;max-width:42rem}
+.yt-shelf{margin:0 0 3rem}
+.yt-shelf__head{display:flex;align-items:center;gap:12px;margin:0 0 1rem}
+.yt-shelf__head h2{font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:900;margin:0;display:flex;align-items:center;gap:10px}
+.yt-shelf__head h2 svg{width:28px;height:28px;flex:none}
+.yt-shelf__count{font-size:.9rem;color:#8a7f72;margin-inline-start:2px}
+.yt-shelf__nav{margin-inline-start:auto;display:flex;gap:8px}
+.yt-shelf__nav button{width:40px;height:40px;border-radius:50%;border:1px solid #1e1e1e1f;background:#fff;color:#1e1e1e;cursor:pointer;display:grid;place-items:center;font-size:18px;line-height:1;transition:background .2s,opacity .2s}
+.yt-shelf__nav button:hover{background:#1e1e1e;color:#fff}
+.yt-shelf__nav button:disabled{opacity:.3;pointer-events:none}
+.yt-row{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 14px;scrollbar-width:thin;scrollbar-color:#cdbfae transparent}
+.yt-row::-webkit-scrollbar{height:6px}.yt-row::-webkit-scrollbar-thumb{background:#cdbfae;border-radius:6px}
+.yt-card{flex:none;scroll-snap-align:start;color:inherit;text-decoration:none;border:0}
+.yt-card__img{position:relative;display:block;border-radius:14px;overflow:hidden;background:#e7e1d8}
+.yt-card__img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.yt-card:hover .yt-card__img img{transform:scale(1.04)}
+.yt-card__time{position:absolute;bottom:8px;left:8px;background:#000c;color:#fff;font-size:12px;padding:2px 6px;border-radius:5px;direction:ltr;font-family:inherit}
+.yt-card__play{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .25s;background:#0002}
+.yt-card__play span{width:48px;height:48px;border-radius:50%;background:#ff0000;display:grid;place-items:center}
+.yt-card__play svg{width:20px;height:20px;fill:#fff;margin-left:3px}
+.yt-card:hover .yt-card__play,.yt-card:focus-visible .yt-card__play{opacity:1}
+.yt-card__title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.95rem;font-weight:700;line-height:1.6;margin:.6rem 2px .2rem;color:#1e1e1e}
+.yt-card__date{font-size:.8rem;color:#8a7f72;margin:0 2px}
+.yt-card--short{width:clamp(150px,17vw,200px)}
+.yt-card--short .yt-card__img{aspect-ratio:9/16}
+.yt-card--long{width:clamp(250px,30vw,340px)}
+.yt-card--long .yt-card__img{aspect-ratio:16/9}
+.yt-more{display:flex;justify-content:center;margin-top:1rem}
+.yt-more a{display:inline-flex;align-items:center;gap:10px;background:#ff0000;color:#fff!important;border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none;border:0}
+.yt-more a svg{width:28px!important;height:20px!important;flex:none}.yt-more a svg rect{fill:#fff}.yt-more a svg path{fill:#ff0000}
+@media (max-width:700px){.yt-shelf__nav{display:none}.yt-row{gap:10px;margin:0 calc(-1 * clamp(16px,4vw,40px));padding-inline:clamp(16px,4vw,40px);scroll-padding-inline:clamp(16px,4vw,40px)}}

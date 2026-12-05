@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="assets/css/support.css">
 <link rel="stylesheet" href="assets/css/elio.css">
 <link rel="stylesheet" href="assets/css/updraft-skin.css">
+<link rel="stylesheet" href="assets/css/videos.css">
 </head>
 <body class="inner is-preload" data-page="videos">
 
@@ -58,42 +59,20 @@
 <div id="main">
 
     <header class="sec-head"><h1>ویدیوها و تلاوت‌ها</h1></header>
-    <section class="posts">
-        <article>
-          <header>
-            <span class="date">تلاوت</span>
-            <h2>تلاوت سوره تکویر</h2>
-          </header>
-          <a href="https://www.youtube.com/watch?v=mf7cpJT6jps" class="image fit" target="_blank" rel="noopener"><img src="img/yt-mf7cpJT6jps.jpg" alt="" width="480" height="360" loading="lazy"></a>
-          <ul class="actions special"><li><a href="https://www.youtube.com/watch?v=mf7cpJT6jps" class="button" target="_blank" rel="noopener">تماشا در یوتیوب</a></li></ul>
-        </article>
-        <article>
-          <header>
-            <span class="date">تلاوت</span>
-            <h2>تلاوت سوره حمد</h2>
-          </header>
-          <a href="https://www.youtube.com/watch?v=dq2ShvC8gEw" class="image fit" target="_blank" rel="noopener"><img src="img/yt-dq2ShvC8gEw.jpg" alt="" width="480" height="360" loading="lazy"></a>
-          <ul class="actions special"><li><a href="https://www.youtube.com/watch?v=dq2ShvC8gEw" class="button" target="_blank" rel="noopener">تماشا در یوتیوب</a></li></ul>
-        </article>
-        <article>
-          <header>
-            <span class="date">تلاوت</span>
-            <h2>تلاوت آمن الرسول</h2>
-          </header>
-          <a href="https://www.youtube.com/watch?v=lZOE6eilnmM" class="image fit" target="_blank" rel="noopener"><img src="img/yt-lZOE6eilnmM.jpg" alt="" width="480" height="360" loading="lazy"></a>
-          <ul class="actions special"><li><a href="https://www.youtube.com/watch?v=lZOE6eilnmM" class="button" target="_blank" rel="noopener">تماشا در یوتیوب</a></li></ul>
-        </article>
-        <article>
-          <header>
-            <span class="date">تلاوت</span>
-            <h2>تلاوت نوستالژی</h2>
-          </header>
-          <a href="https://www.youtube.com/watch?v=W_Pne9Veh2M" class="image fit" target="_blank" rel="noopener"><img src="img/yt-W_Pne9Veh2M.jpg" alt="" width="480" height="360" loading="lazy"></a>
-          <ul class="actions special"><li><a href="https://www.youtube.com/watch?v=W_Pne9Veh2M" class="button" target="_blank" rel="noopener">تماشا در یوتیوب</a></li></ul>
-        </article>
-    </section>
-
-    <footer><ul class="actions special"><li><a class="button" href="https://www.youtube.com/@JavadForooghi" target="_blank" rel="noopener">همه‌ی ویدیوها در یوتیوب</a></li></ul></footer>
+    <div class="yt-page" id="yt-page">
+      <p class="yt-intro">همه‌ی ویدیوهای کانال یوتیوب دکتر جواد فروغی. روی هر ویدیو بزنید تا در یوتیوب باز شود.</p>
+      <section class="yt-shelf" aria-label="شورت‌ها">
+        <div class="yt-shelf__head"><h2><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M17.8 1.4a5.4 5.4 0 0 1 2.6 10.1l-1.9 1.1 1.4.6a5.4 5.4 0 0 1-.7 10.1l-9.4 3.4a5.4 5.4 0 0 1-3.6-10.2l1.9-1.1-1.4-.6A5.4 5.4 0 0 1 7.4 4.7z" fill="#ff0000"/><path d="M9.8 9.6v8.8l7-4.4z" fill="#fff"/></svg>شورت‌ها</h2><span class="yt-shelf__count"></span>
+          <div class="yt-shelf__nav"><button type="button" aria-label="بعدی">&#8592;</button><button type="button" aria-label="قبلی">&#8594;</button></div></div>
+        <div class="yt-row" data-row="short"></div>
+      </section>
+      <section class="yt-shelf" aria-label="ویدیوها">
+        <div class="yt-shelf__head"><h2><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>ویدیوها</h2><span class="yt-shelf__count"></span>
+          <div class="yt-shelf__nav"><button type="button" aria-label="بعدی">&#8592;</button><button type="button" aria-label="قبلی">&#8594;</button></div></div>
+        <div class="yt-row" data-row="long"></div>
+      </section>
+      <div class="yt-more"><a href="https://www.youtube.com/@JavadForooghi" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>کانال یوتیوب دکتر جواد فروغی</a></div>
+    </div>
 
   </div>
 
@@ -136,5 +115,6 @@
 <script src="site.js"></script>
 <script src="support.js"></script>
 <script src="fx.js"></script>
+<script src="videos.js"></script>
 </body>
 </html>
