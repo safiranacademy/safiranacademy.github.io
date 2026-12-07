@@ -73,7 +73,7 @@ document.documentElement.classList.add('js');
 
 // عنوان صفحه برای گوگل همان عنوان سفیران بماند
 (() => {
-  const want = 'دکتر جواد فروغی | مؤسسه سفیران';
+  const want = 'مؤسسه سفیران مشهد | دکتر جواد فروغی، کلاس قرآن و مشاوره قرآنی';
   const keep = () => { if (document.title !== want) document.title = want; };
   keep(); new MutationObserver(keep).observe(document.head, { childList: true, subtree: true, characterData: true });
 })();
